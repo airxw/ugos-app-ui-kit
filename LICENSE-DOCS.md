@@ -4,7 +4,7 @@
 
 适用范围：`docs/**`（含 `docs/ui-spec` 下的截图）、`README.md`、`NOTICE.md`、`CHANGELOG.md`、`LICENSE-DOCS.md`。
 
-代码部分另用 MIT，见 [LICENSE](LICENSE)。
+代码部分另用 MIT，见 [LICENSE](LICENSE)。MIT 适用于 `shared/ui/*.css`、`shared/ui/icons.js`、`shared/ui/styleguide.html` 与 `scripts/*`。
 
 ## 署名方式
 
