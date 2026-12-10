@@ -10,7 +10,7 @@
 
 再分发或改编时，保留以下署名即可，不必逐条确认：
 
-> ugos-app-ui-kit，作者夕山君，许可 CC BY 4.0，来源：https://github.com/airxw/ugos-app-ui-kit
+> ugos-app-ui-kit，作者 air_xw（夕山君），许可 CC BY 4.0，来源：https://github.com/airxw/ugos-app-ui-kit
 
 或写入页面页脚、文档中的「来源」一栏。改动过内容时注明「已修改」。
 
