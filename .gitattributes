@@ -1,0 +1,10 @@
+# 行尾统一：.ps1 保持 CRLF（Windows PowerShell 5.1 与 BOM 配合），其余按平台默认
+* text=auto
+*.ps1 text eol=crlf
+*.css text eol=lf
+*.js text eol=lf
+*.mjs text eol=lf
+*.html text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.png binary

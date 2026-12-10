@@ -1,0 +1,349 @@
+/* ==========================================================================
+   tokens.css —— 设计变量唯一源
+   version: 1.2.4
+   规范：docs/31-UI设计规范.md
+   由 scripts/sync-ui.ps1 复制到应用目录 <www>/css/ui/tokens.css
+   禁止在组件样式或应用样式中新增颜色 / 字号 / 圆角字面量；间距取 --space-*。
+   图标描边、开关轨道、1px 边界等小尺度允许在组件内直接书写。
+   规则编号见规范 §0.1；组件样式引用编号，不再引用不存在的章节号。
+   ========================================================================== */
+:root{
+  color-scheme:light;
+
+  /* ---- 中性色 ---- */
+  --bg:#f2f3f5;
+  --surface:#ffffff;
+  --surface-2:#f7f8fa;
+  --line:#e5e6eb;
+  --line-strong:#828b99;
+  --line-soft:#eef0f4;
+  --text:#1d2129;
+  --text-2:#4e5969;
+  --text-3:#6b7280;
+  --text-disabled:#a9aeb8;
+
+  /* ---- 品牌与语义色 ----
+     --danger / --warn / --success 是高饱和信号色：只做装饰点缀，
+     不承担唯一边界或警告；文字与图标用 *-text，底色用 *-soft。 */
+  --accent:#0c65ff;
+  --accent-fill:#0c65ff;
+  --accent-fill-hover:#0057d9;
+  --accent-fill-active:#0047b3;
+  --accent-soft:#e8f1ff;
+  --accent-text:#0b57d0;
+  --on-accent:#ffffff;
+  --danger:#f53f3f;
+  --danger-text:#cb2634;
+  --danger-soft:#fff1f0;
+  --warn:#ff7d00;
+  --warn-text:#945800;
+  --warn-soft:#fff7e6;
+  --success:#00b42a;
+  --success-text:#0b7a3f;
+  --success-soft:#e8ffea;
+  --info:var(--accent-text);
+  --info-soft:var(--accent-soft);
+  --focus-ring:#0c65ff;
+  --switch-off:var(--line-strong);
+
+  /* ---- 字体 ---- */
+  --font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Source Han Sans SC","Noto Sans CJK SC",sans-serif;
+  --font-mono:ui-monospace,"Cascadia Code",Consolas,"Liberation Mono",monospace;
+
+  /* ---- 字号阶梯（只允许这 8 级） ---- */
+  --text-badge:11px;
+  --text-caption:12px;
+  --text-sm:13px;
+  --text-body:14px;
+  --text-card:16px;
+  --text-section:20px;
+  --text-page:24px;
+  --text-display:32px;
+
+  /* ---- 行高与字重（与 §3.1 的 字号/行高/字重 三元组对应） ---- */
+  --leading-display:1.25;
+  --leading-page:1.33;
+  --leading-section:1.4;
+  --leading-body:1.5;
+  --leading-badge:1.33;
+  --leading-control:1.2;
+  --weight-regular:400;
+  --weight-medium:500;
+  --weight-semibold:600;
+
+  /* ---- 圆角（只允许这 4 档 + 0 / 圆形） ---- */
+  --radius-control:6px;
+  --radius-card:8px;
+  --radius-dialog:12px;
+  --radius-pill:999px;
+  --radius-circle:50%;
+
+  /* ---- 间距（4px 网格；1-5 仅用于图标-文字对齐等小尺度） ---- */
+  --space-1:4px;
+  --space-1-5:6px;
+  --space-2:8px;
+  --space-3:12px;
+  --space-4:16px;
+  --space-5:20px;
+  --space-6:24px;
+  --space-8:32px;
+  --space-10:40px;
+  --space-12:48px;
+  --space-16:64px;
+
+  /* ---- 控件与布局尺寸 ---- */
+  --control-xs:28px;
+  --control-sm:32px;
+  --control-md:36px;
+  --control-lg:40px;
+  --hit-min:44px;
+  --control-touch:var(--hit-min); /* 迁移别名：新代码用 --hit-min */
+  --row-h-comfy:44px;
+  --row-h-compact:36px;
+  --page-pad-wide:24px;
+  --page-pad-mid:20px;
+  --page-pad-narrow:12px;
+  --topbar-h:56px;
+  --topbar-h-mobile:52px;
+  --nav-w:200px;
+  --nav-w-collapsed:64px;
+  --content-max:1280px;
+  --shell-max:1440px;
+  --reading-max:720px;
+
+  /* ---- 弹窗尺寸（宽度随内容收缩，最大 720；不要再用 940） ---- */
+  --dialog-sm:400px;
+  --dialog-md:560px;
+  --dialog-lg:720px;
+  --dialog-head-h:56px;
+  --dialog-foot-h:64px;
+  --drawer-w:420px;
+  --toast-max:560px;
+  --badge-h:20px;
+  --progress-h:6px;
+  --kv-label-w:120px;
+
+  /* ---- 图标显示尺寸（画板固定 24×24） ---- */
+  --icon-xs:16px;
+  --icon-sm:18px;
+  --icon-md:20px;
+  --icon-lg:24px;
+
+  /* ---- 断点参考值 ----
+     CSS 媒体查询不能读取自定义属性；components.css 必须直接写 760 / 1100，
+     scripts/ui-check.ps1 会校验这两个值与这里一致。 */
+  --bp-narrow:760px;
+  --bp-wide:1100px;
+
+  /* ---- 层级 ----
+     低到高：sticky 工具栏 < 顶栏/侧栏 < 菜单 < 底栏 < FAB < 抽屉 < Toast < 模态。
+     Toast 低于 Modal：弹窗内的结果就近反馈，不用全局 toast 盖住主操作（C-03-04）。
+     底栏与 FAB 低于抽屉：抽屉打开时覆盖持久导航。 */
+  --z-sticky:10;
+  --z-header:20;
+  --z-menu:30;
+  --z-bottombar:35;
+  --z-fab:36;
+  --z-drawer-backdrop:44;
+  --z-drawer:45;
+  --z-toast:55;
+  --z-modal-backdrop:64;
+  --z-modal:65;
+  --z-skiplink:100;
+
+  /* ---- 动效 ---- */
+  --dur-fast:120ms;
+  --dur-base:180ms;
+  --dur-slow:240ms;
+  --ease:cubic-bezier(.2,.8,.2,1);
+
+  /* ---- 阴影 ---- */
+  --shadow-1:0 1px 2px rgba(29,33,41,.05);
+  --shadow-2:0 8px 24px rgba(29,33,41,.12);
+  --shadow-3:0 16px 48px rgba(10,14,22,.18);
+  --overlay:rgba(10,14,22,.45);
+  --code-bg:#1c2935;
+  --code-fg:#e1e8f0;
+
+  /* ---- 数据可视化（对白底 ≥ 3:1） ---- */
+  --chart-1:#0c65ff;
+  --chart-2:#00875a;
+  --chart-3:#d97706;
+  --chart-4:#6a4cf5;
+  --chart-5:#0e7c9c;
+  --chart-6:#d92d20;
+  --chart-7:#6b7280;
+  --chart-8:#a1740a;
+
+  /* ---- 迁移期兼容别名（S2 完成后清理；删除条件见规范 §11） ---- */
+  --blue:var(--accent);
+  --blue-dark:var(--accent-text);
+  --blue-soft:var(--accent-soft);
+  --card:var(--surface);
+  --fg:var(--text);
+  --muted:var(--text-2);
+  --focus:var(--focus-ring);
+  --control:var(--radius-control);
+  --radius:var(--radius-card);
+  --font:var(--font-sans);
+  --shadow:var(--shadow-1);
+  --ok:var(--success);
+  --err:var(--danger);
+}
+
+/* ---- 深色：跟随系统（用户未显式选择时） ----
+   注意：本块与下方 html[data-theme="dark"] 必须逐值同步；
+   scripts/ui-check.ps1 会对比两块的声明，避免只改一处。 */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#17171a;
+    --surface:#1f2024;
+    --surface-2:#26272c;
+    --line:#34353b;
+    --line-strong:#747b88;
+    --line-soft:#2c2d33;
+    --text:#f2f3f5;
+    --text-2:#b6bcc6;
+    --text-3:#9aa0aa;
+    --text-disabled:#6b7280;
+    --accent:#6ea8ff;
+    --accent-fill:#3b6fd4;
+    --accent-fill-hover:#3567c7;
+    --accent-fill-active:#2f5bb0;
+    --accent-soft:#172a4a;
+    --accent-text:#6ea8ff;
+    --on-accent:#ffffff;
+    --danger:#ff7b7b;
+    --danger-text:#ff9a9a;
+    --danger-soft:#3b2020;
+    --warn:#f0b35a;
+    --warn-text:#f0b35a;
+    --warn-soft:#3b3325;
+    --success:#2fd08c;
+    --success-text:#2fd08c;
+    --success-soft:#173324;
+    --focus-ring:#6ea8ff;
+    --switch-off:var(--line-strong);
+    --shadow-1:0 1px 2px #0006;
+    --shadow-2:0 8px 24px #0008;
+    --shadow-3:0 16px 48px #000a;
+    --overlay:rgba(0,0,0,.6);
+    --code-bg:#101013;
+    --code-fg:#d7dae0;
+    --chart-1:#6ea8ff;
+    --chart-2:#2fd08c;
+    --chart-3:#f0b35a;
+    --chart-4:#9d8cff;
+    --chart-5:#4fd8ee;
+    --chart-6:#ff7b7b;
+    --chart-7:#a9afba;
+    --chart-8:#e0c15a;
+  }
+}
+
+/* ---- 深色：用户显式选择（与上方媒体查询块逐值同步） ---- */
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#17171a;
+  --surface:#1f2024;
+  --surface-2:#26272c;
+  --line:#34353b;
+  --line-strong:#747b88;
+  --line-soft:#2c2d33;
+  --text:#f2f3f5;
+  --text-2:#b6bcc6;
+  --text-3:#9aa0aa;
+  --text-disabled:#6b7280;
+  --accent:#6ea8ff;
+  --accent-fill:#3b6fd4;
+  --accent-fill-hover:#3567c7;
+  --accent-fill-active:#2f5bb0;
+  --accent-soft:#172a4a;
+  --accent-text:#6ea8ff;
+  --on-accent:#ffffff;
+  --danger:#ff7b7b;
+  --danger-text:#ff9a9a;
+  --danger-soft:#3b2020;
+  --warn:#f0b35a;
+  --warn-text:#f0b35a;
+  --warn-soft:#3b3325;
+  --success:#2fd08c;
+  --success-text:#2fd08c;
+  --success-soft:#173324;
+  --focus-ring:#6ea8ff;
+  --switch-off:var(--line-strong);
+  --shadow-1:0 1px 2px #0006;
+  --shadow-2:0 8px 24px #0008;
+  --shadow-3:0 16px 48px #000a;
+  --overlay:rgba(0,0,0,.6);
+  --code-bg:#101013;
+  --code-fg:#d7dae0;
+  --chart-1:#6ea8ff;
+  --chart-2:#2fd08c;
+  --chart-3:#f0b35a;
+  --chart-4:#9d8cff;
+  --chart-5:#4fd8ee;
+  --chart-6:#ff7b7b;
+  --chart-7:#a9afba;
+  --chart-8:#e0c15a;
+}
+
+/* ---- 高对比偏好：只加强辅助层级，不更改语义色 ---- */
+@media (prefers-contrast: more){
+  :root{
+    --text-3:var(--text-2);
+    --text-disabled:var(--text-3);
+    --line-soft:var(--line);
+  }
+}
+
+/* ---- 打印：输出固定为浅色，不跟随屏幕主题（C-10-01 / C-10-02） ---- */
+@media print{
+  :root,
+  html[data-theme="dark"]{
+    color-scheme:light;
+    --bg:#ffffff;
+    --surface:#ffffff;
+    --surface-2:#f7f8fa;
+    --line:#d9d9d9;
+    --line-strong:#6b7280;
+    --line-soft:#e5e6eb;
+    --text:#111111;
+    --text-2:#333333;
+    --text-3:#555555;
+    --text-disabled:#767676;
+    --accent:#0c65ff;
+    --accent-fill:#0c65ff;
+    --accent-fill-hover:#0057d9;
+    --accent-fill-active:#0047b3;
+    --accent-soft:#e8f1ff;
+    --accent-text:#0b57d0;
+    --on-accent:#ffffff;
+    --danger:#f53f3f;
+    --danger-text:#cb2634;
+    --danger-soft:#fff1f0;
+    --warn:#ff7d00;
+    --warn-text:#945800;
+    --warn-soft:#fff7e6;
+    --success:#00b42a;
+    --success-text:#0b7a3f;
+    --success-soft:#e8ffea;
+    --focus-ring:#0c65ff;
+    --switch-off:#828b99;
+    --shadow-1:none;
+    --shadow-2:none;
+    --shadow-3:none;
+    --overlay:transparent;
+    --code-bg:#ffffff;
+    --code-fg:#111111;
+    --chart-1:#0c65ff;
+    --chart-2:#00875a;
+    --chart-3:#d97706;
+    --chart-4:#6a4cf5;
+    --chart-5:#0e7c9c;
+    --chart-6:#d92d20;
+    --chart-7:#6b7280;
+    --chart-8:#a1740a;
+  }
+}

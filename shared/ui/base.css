@@ -1,0 +1,160 @@
+/* ==========================================================================
+   base.css —— 元素级基础样式（reset / 排版 / 链接 / 表单元素 / 焦点 / 动效降级）
+   只做"所有应用都一样"的基础；组件外观放 components.css，页面布局放应用 CSS。
+   规则编号见 docs/31-UI设计规范.md §0.1。
+   ========================================================================== */
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+/* 触控高亮由 :active/:focus-visible 反馈承担，避免系统蓝色方块盖住自定义状态。 */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font-sans);
+  font-size:var(--text-body);
+  line-height:var(--leading-body);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* ---- 标题 ---- */
+h1,h2,h3,h4,h5,h6{margin:0;font-weight:var(--weight-semibold);letter-spacing:0;color:var(--text)}
+h1{font-size:var(--text-page);line-height:var(--leading-page)}
+h2{font-size:var(--text-section);line-height:var(--leading-section)}
+h3{font-size:var(--text-card);line-height:var(--leading-body)}
+h4{font-size:var(--text-body);line-height:var(--leading-body)}
+h5{font-size:var(--text-sm);line-height:var(--leading-body)}
+h6{font-size:var(--text-caption);line-height:var(--leading-body)}
+small{font-size:var(--text-caption)}
+
+/* ---- 文本 ---- */
+p{margin:0 0 var(--space-3)}
+p:last-child{margin-bottom:0}
+ul,ol{margin:0 0 var(--space-3);padding-left:var(--space-5)}
+ul:last-child,ol:last-child{margin-bottom:0}
+/* 行文链接默认带下划线：不只靠颜色识别（C-06-02）。
+   导航、按钮、标签页等“不是行文链接”的组件在 components.css 里显式关闭下划线。 */
+a{color:var(--accent-text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+a:hover{text-decoration-thickness:2px}
+strong,b{font-weight:var(--weight-semibold)}
+code,kbd,pre{font-family:var(--font-mono);font-size:var(--text-sm)}
+img,svg{max-width:100%}
+hr{border:0;border-top:1px solid var(--line-soft);margin:var(--space-4) 0}
+::selection{background:var(--accent-soft);color:var(--text)}
+
+/* ---- 控件通用 ---- */
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed}
+a,button,input,select,textarea,summary,label{touch-action:manipulation}
+summary{cursor:pointer}
+button::-moz-focus-inner{border:0}
+
+/* ---- 焦点：全局唯一焦点环（C-06-01） ----
+   2px 描边 + 2px 外距；不再叠加浅蓝 box-shadow。 */
+:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+:focus:not(:focus-visible){outline:none}
+
+/* ---- 表单元素 ---- */
+input[type="text"],
+input[type="search"],
+input[type="password"],
+input[type="number"],
+input[type="email"],
+input[type="url"],
+input[type="tel"],
+input[type="date"],
+input[type="time"],
+input[type="datetime-local"],
+input[type="month"],
+input[type="week"],
+select,
+textarea{
+  min-height:var(--control-md);
+  max-width:100%;
+  min-width:0;
+  padding:0 var(--space-2);
+  border:1px solid var(--line-strong);
+  border-radius:var(--radius-control);
+  background:var(--surface);
+  color:var(--text);
+}
+textarea{padding:var(--space-2);line-height:var(--leading-body);min-height:80px;resize:vertical}
+input::placeholder,textarea::placeholder{color:var(--text-3)}
+input:disabled,select:disabled,textarea:disabled{background:var(--surface-2);color:var(--text-disabled);cursor:not-allowed}
+input[type="checkbox"],input[type="radio"]{width:16px;height:16px;accent-color:var(--accent);margin:0;vertical-align:-2px}
+input[type="range"]{accent-color:var(--accent)}
+label{color:var(--text)}
+fieldset{margin:0;padding:0;border:0}
+legend{padding:0;color:var(--text-2);font-size:var(--text-sm)}
+
+/* ---- 触控：主要交互命中区提升到 44（C-03-02） ---- */
+@media (pointer: coarse){
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]),
+  select,
+  textarea{min-height:var(--hit-min)}
+  input[type="checkbox"],input[type="radio"]{width:20px;height:20px}
+}
+
+/* ---- 工具类 ---- */
+.sr-only,
+.ui-sr-only{
+  position:absolute;
+  width:1px;height:1px;
+  padding:0;margin:-1px;
+  overflow:hidden;
+  clip-path:inset(50%);
+  white-space:nowrap;
+  border:0;
+}
+.skip-link{
+  position:fixed;top:-100px;left:var(--space-3);z-index:var(--z-skiplink);
+  padding:var(--space-3) var(--space-4);
+  border-radius:var(--radius-control);
+  background:var(--surface);color:var(--text);
+  box-shadow:var(--shadow-2);
+  text-decoration:none;
+}
+.skip-link:focus{top:var(--space-2)}
+.ui-mono{font-family:var(--font-mono)}
+.ui-num{font-variant-numeric:tabular-nums}
+.ui-muted{color:var(--text-2)}
+.ui-row{display:flex;align-items:center;gap:var(--space-2);flex-wrap:wrap}
+.ui-stack{display:flex;flex-direction:column;gap:var(--space-3)}
+.ui-grow{flex:1 1 auto;min-width:0}
+
+/* ---- 动效降级 ---- */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
+  }
+}
+
+/* ---- 系统高对比度：保留边界、焦点、链接与选中标记（C-09-03） ---- */
+@media (forced-colors: active){
+  :focus-visible{outline:2px solid Highlight;outline-offset:2px}
+  a{text-decoration:underline}
+  button,[role="button"],input,select,textarea{border-color:CanvasText}
+  [aria-current="page"],[aria-selected="true"],[aria-pressed="true"]{text-decoration:underline;text-underline-offset:2px}
+  ::selection{background:Highlight;color:HighlightText}
+}
+
+/* ---- 打印：报告默认独立浅色、白底、去阴影、展开外链地址（C-10-02） ---- */
+@media print{
+  @page{margin:16mm}
+  html,body{background:var(--surface);color:var(--text)}
+  body{font-size:11pt;line-height:var(--leading-body)}
+  .ui-nav,.ui-tabs,.ui-toolbar,.ui-pager,.ui-toast,.ui-icon-btn,.skip-link,
+  .side-nav,.app-header,.topbar,.mobile-topbar,.mobile-tabs,.view-tabs,
+  .range-bar,.quick-capture,.page-toolbar,.jobbar,.new-report,.identity-banner,
+  .fab-quick,.ui-btn,.primary-btn,.ghost-btn,.text-btn,.danger-btn,
+  .menu-btn,.side-toggle,.ui-dialog__foot{display:none}
+  .ui-card,.ui-panel,.ui-table,.ui-dialog{box-shadow:none;border-color:var(--line)}
+  a{color:var(--text);text-decoration:underline}
+  a[href^="http"]::after{content:" (" attr(href) ")";font-size:var(--text-badge);word-break:break-all}
+}

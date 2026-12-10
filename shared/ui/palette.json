@@ -1,0 +1,36 @@
+{
+  "version": 2,
+  "note": "数据可视化色板唯一源。tokens.css 的 --chart-N 必须与这里一致，scripts/ui-check.ps1 校验两者；图表配置应从这里读取，不复制常量。folder 是目录/容器，不是文件类型，使用中性色 chart-7；未映射的类型回退 chart-7；chart-6 保留给需要与中性色区分的次级分类，不分配给默认类型。",
+  "fallback": "chart-7",
+  "light": {
+    "chart-1": "#0c65ff",
+    "chart-2": "#00875a",
+    "chart-3": "#d97706",
+    "chart-4": "#6a4cf5",
+    "chart-5": "#0e7c9c",
+    "chart-6": "#d92d20",
+    "chart-7": "#6b7280",
+    "chart-8": "#a1740a"
+  },
+  "dark": {
+    "chart-1": "#6ea8ff",
+    "chart-2": "#2fd08c",
+    "chart-3": "#f0b35a",
+    "chart-4": "#9d8cff",
+    "chart-5": "#4fd8ee",
+    "chart-6": "#ff7b7b",
+    "chart-7": "#a9afba",
+    "chart-8": "#e0c15a"
+  },
+  "types": {
+    "video": "chart-1",
+    "image": "chart-4",
+    "audio": "chart-5",
+    "archive": "chart-3",
+    "document": "chart-2",
+    "code": "chart-8",
+    "other": "chart-7",
+    "unknown": "chart-7",
+    "folder": "chart-7"
+  }
+}

@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F2F3F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17171A" media="(prefers-color-scheme: dark)">
+<title>UI 规范样例 · UGOS Pro 应用 · v1.2.4</title>
+<link rel="stylesheet" href="./tokens.css">
+<link rel="stylesheet" href="./base.css">
+<link rel="stylesheet" href="./components.css">
+<style>
+  /* 本页仅用于展示规范，不属于产品样式；产品页禁止照抄这里的排版。
+     展示页特有的 1200 / 640 / 96 等值集中在本块，作为“非产品规则”例外。 */
+  .sg{max-width:var(--shell-max);margin:0 auto;padding:var(--space-8) var(--page-pad-wide) var(--space-16)}
+  .sg-head{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--space-4);flex-wrap:wrap;margin-bottom:var(--space-8)}
+  .sg-head h1{margin:0 0 var(--space-1-5)}
+  .sg-head p{margin:0;color:var(--text-2);font-size:var(--text-sm)}
+  .sg-section{margin-top:var(--space-8)}
+  .sg-section>.ui-card__head h2{display:flex;align-items:center;gap:var(--space-2)}
+  .sg-grid{display:grid;gap:var(--space-4)}
+  .sg-swatches{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+  .sg-swatch{border:1px solid var(--line);border-radius:var(--radius-card);overflow:hidden;background:var(--surface)}
+  .sg-swatch i{display:block;height:56px;border-bottom:1px solid var(--line-soft)}
+  .sg-swatch div{padding:var(--space-2) var(--space-3)}
+  .sg-swatch code{font-family:var(--font-mono);font-size:var(--text-caption);color:var(--text-2)}
+  .sg-swatch b{display:block;font-size:var(--text-sm);font-weight:var(--weight-medium)}
+  .sg-type-row{display:flex;align-items:baseline;gap:var(--space-5);padding:var(--space-3) 0;border-bottom:1px solid var(--line-soft);flex-wrap:wrap}
+  .sg-type-row:last-child{border-bottom:0}
+  .sg-type-meta{flex:0 0 220px;color:var(--text-2);font-size:var(--text-caption);font-family:var(--font-mono);white-space:nowrap}
+  .sg-radius{display:flex;gap:var(--space-4);flex-wrap:wrap}
+  .sg-radius>div{width:96px;height:72px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line-strong);font-size:var(--text-caption);color:var(--text-2)}
+  .sg-space{display:flex;flex-direction:column;gap:var(--space-2)}
+  .sg-space-row{display:flex;align-items:center;gap:var(--space-3);font-size:var(--text-caption);color:var(--text-2)}
+  .sg-space-row i{display:block;height:var(--space-2);background:var(--accent-soft);border-left:2px solid var(--accent);border-radius:1px}
+  .sg-shadows{display:flex;gap:var(--space-6);flex-wrap:wrap}
+  .sg-shadows>div{width:150px;height:80px;display:grid;place-items:center;background:var(--surface);border-radius:var(--radius-card);font-size:var(--text-caption);color:var(--text-2)}
+  .sg-btns{display:flex;gap:var(--space-3);flex-wrap:wrap;align-items:center}
+  .sg-label{font-size:var(--text-caption);color:var(--text-3);margin:var(--space-5) 0 var(--space-2)}
+  .sg-icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:var(--space-2)}
+  .sg-icon{display:flex;flex-direction:column;align-items:center;gap:var(--space-1-5);padding:var(--space-3) var(--space-1);border:1px solid var(--line-soft);border-radius:var(--radius-control);color:var(--text-2);font-size:var(--text-badge);font-family:var(--font-mono)}
+  .sg-icon .ui-icon{color:var(--text)}
+  .sg-note{color:var(--text-2);font-size:var(--text-sm)}
+  .sg-note code{background:var(--surface-2);padding:1px 5px;border-radius:var(--radius-control);font-family:var(--font-mono);font-size:var(--text-caption)}
+  .sg-panel{padding:var(--space-3) 0;color:var(--text-2);font-size:var(--text-sm)}
+  .sg-disabled-row{display:flex;align-items:center;gap:var(--space-3);flex-wrap:wrap}
+  .sg-data td:first-child{font-family:var(--font-mono);white-space:nowrap}
+  .sg-wide-table{min-width:0}
+  @media (min-width:761px){ .sg-wide-table{min-width:560px} }
+  @media (max-width:760px){
+    .sg-contrast-table th:nth-child(2),.sg-contrast-table td:nth-child(2),
+    .sg-contrast-table th:nth-child(3),.sg-contrast-table td:nth-child(3){display:none}
+  }
+  @media (max-width:760px){
+    .sg{padding:var(--space-5) var(--page-pad-narrow) var(--space-12)}
+    .sg-type-meta{flex-basis:100%;white-space:normal}
+  }
+</style>
+</head>
+<body>
+<div class="sg">
+  <header class="sg-head">
+    <div>
+      <h1>UI 规范样例</h1>
+      <p>UGOS Pro 应用 · 统一设计系统 v1.2.4 · 所有取值来自 <code>shared/ui/tokens.css</code>，本页用于评审与回归，不参与打包。</p>
+    </div>
+    <div class="ui-segmented" role="group" aria-label="主题">
+      <button type="button" data-theme-set="system" aria-pressed="true">跟随系统</button>
+      <button type="button" data-theme-set="light" aria-pressed="false">浅色</button>
+      <button type="button" data-theme-set="dark" aria-pressed="false">深色</button>
+    </div>
+  </header>
+
+  <section class="sg-section ui-card">
+    <div class="ui-card__head"><h2>色彩 <span class="ui-badge ui-badge--brand">语义 token</span></h2><span class="sg-note">控件边界用 <code>--line-strong</code>，装饰分隔才用 <code>--line</code></span></div>
+    <div class="sg-grid sg-swatches" id="swatches"></div>
+    <p class="sg-note" style="margin-top:var(--space-4)">状态色 <code>--danger / --warn / --success</code> 只做装饰点缀；文字与图标用 <code>*-text</code>，底色用 <code>*-soft</code>。深色档自动由 <code>html[data-theme="dark"]</code> 或 <code>prefers-color-scheme</code> 切换。</p>
+  </section>
+
+  <section class="sg-section ui-card">
+    <div class="ui-card__head"><h2>对比度验收</h2><span class="sg-note">按当前主题实时计算；文字 ≥ 4.5:1，非文字 ≥ 3:1</span></div>
+    <div class="ui-table-wrap">
+      <table class="ui-table ui-table--compact sg-wide-table sg-contrast-table">
+        <caption>验收值由 token 计算，不手写；任一失败项会标红。窄屏隐藏 token 列，只保留用途与比值。</caption>
+        <thead><tr><th scope="col">用途</th><th scope="col">前景</th><th scope="col">背景</th><th scope="col" class="num">实测</th><th scope="col" class="num">要求</th></tr></thead>
+        <tbody id="contrastTable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sg-section ui-card">
+    <div class="ui-card__head"><h2>字体与字号</h2><span class="sg-note">字号 / 行高 / 字重三元组 · 数字使用 tabular-nums</span></div>
+    <div class="sg-grid" id="typescale"></div>
+    <p class="sg-note" style="margin-top:var(--space-4)">h5 / h6 分别映射到 <code>--text-sm</code> / <code>--text-caption</code>，不再回退浏览器默认字号。</p>
+  </section>
+
+  <section class="sg-section ui-card">
+    <div class="ui-card__head"><h2>间距 / 圆角 / 阴影</h2><span class="sg-note">4px 网格 · 圆角 6/8/12/999 · 圆形单独定义</span></div>
+    <div class="sg-space" id="spaces"></div>
+    <div class="sg-label">圆角</div>
+    <div class="sg-radius">
+      <div style="border-radius:var(--radius-control)">6 · 控件</div>
+      <div style="border-radius:var(--radius-card)">8 · 卡片</div>
+      <div style="border-radius:var(--radius-dialog)">12 · 弹窗</div>
+      <div style="border-radius:var(--radius-pill)">999 · 胶囊</div>
+    </div>
+    <div class="sg-label">阴影</div>
+    <div class="sg-shadows">
+      <div style="box-shadow:var(--shadow-1)">shadow-1 卡片</div>
+      <div style="box-shadow:var(--shadow-2)">shadow-2 浮层</div>
+      <div style="box-shadow:var(--shadow-3)">shadow-3 弹窗</div>
+    </div>
+  </section>
+
+  <section class="sg-section ui-card">
+    <div class="ui-card__head"><h2>按钮</h2><span class="sg-note">高 32/36/40 · 圆角 6 · 图标 18 · 桌面焦点 2px</span></div>
+    <div class="sg-btns">
+      <button type="button" class="ui-btn ui-btn--primary" data-icon="plus">新建日程</button>
+      <button type="button" class="ui-btn">次要按钮</button>
+      <button type="button" class="ui-btn ui-btn--ghost">幽灵按钮</button>
+      <button type="button" class="ui-btn ui-btn--text">文字按钮</button>
+      <button type="button" class="ui-btn ui-btn--danger">删除</button>
+      <button type="button" class="ui-btn ui-btn--primary" disabled>禁用</button>
+      <button type="button" class="ui-btn ui-btn--primary is-loading" aria-busy="true">正在保存…</button>
+      <button type="button" class="ui-btn is-loading" aria-busy="true">重新分析中…</button>
+      <button type="button" class="ui-btn ui-btn--danger is-loading" aria-busy="true">正在删除…</button>
+    </div>
+    <p class="sg-note" style="margin-top:var(--space-3)">忙碌时保留动作名称，spinner 继承按钮文字色；同时用 <code>aria-busy="true"</code> 和 <code>aria-disabled</code>/<code>disabled</code> 阻止重复提交。</p>
+    <div class="sg-label">图标按钮与禁用原因</div>
+    <div class="sg-disabled-row">
+      <button type="button" class="ui-icon-btn" data-icon="settings" aria-label="设置"></button>
+      <button type="button" class="ui-icon-btn" data-icon="bell" aria-label="通知"></button>
+      <button type="button" class="ui-icon-btn" data-icon="edit" aria-label="编辑" aria-disabled="true" aria-describedby="iconDisabledReason" title="没有编辑权限"></button>
+      <span id="iconDisabledReason" class="ui-field__hint">没有编辑权限；请联系管理员授权。</span>
+    </div>
+    <div class="sg-label">尺寸</div>
+    <div class="sg-btns">
+      <button type="button" class="ui-btn ui-btn--sm ui-btn--primary">sm 32</button>
+      <button type="button" class="ui-btn ui-btn--primary">md 36</button>
+      <button type="button" class="ui-btn ui-btn--lg ui-btn--primary">lg 40</button>
+    </div>
+  </section>
+
+  <section class="sg-section ui-card">
+    <div class="ui-card__head"><h2>表单</h2><span class="sg-note">控件高 36 · 焦点 2px 描边 + 2px 外距</span></div>
+    <div class="ui-field-row">
+      <label class="ui-field ui-grow"><span>名称</span><input type="text" placeholder="例如：项目周会"></label>
+      <label class="ui-field"><span>类型</span><select><option>生日</option><option>纪念日</option></select></label>
+      <label class="ui-field"><span>日期</span><input type="date" value="2026-12-08"></label>
+    </div>
+    <div class="ui-field-row" style="margin-top:var(--space-4)">
+      <label class="ui-field ui-grow"><span>备注</span><textarea rows="2" placeholder="可留空"></textarea></label>
+      <div class="ui-field is-invalid"><span class="ui-field__label">数量</span><input type="number" value="0" aria-invalid="true" aria-describedby="qtyError"><span class="ui-field__error" id="qtyError">数量必须大于 0</span></div>
+    </div>
+    <div class="sg-label">开关 / 复选 / 单选</div>
+    <div class="sg-btns">
+      <label class="ui-switch"><input type="checkbox" checked> 自动扫描</label>
+      <label class="ui-switch"><input type="checkbox"> 发送通知</label>
+      <label class="ui-check"><input type="checkbox" checked> 复选项</label>
+      <label class="ui-check"><input type="radio" name="sg-radio" checked> 单选 A</label>
+      <label class="ui-check"><input type="radio" name="sg-radio"> 单选 B</label>
+    </div>
+    <div class="sg-label">禁用与原因</div>
+    <div class="sg-disabled-row">
+      <label class="ui-switch"><input type="checkbox" disabled aria-describedby="switchDisabledReason"> 自动扫描</label>
+      <span id="switchDisabledReason" class="ui-field__hint">需要先选择分析目录。</span>
+    </div>
+  </section>
+
+  <section class="sg-section ui-card">
+    <div class="ui-card__head"><h2>导航</h2><span class="sg-note">一级：浅蓝底 · 二级：下划线 · 分段：强调底 + 描边</span></div>
+    <div class="ui-field-row" style="align-items:stretch">
+      <nav class="ui-nav" style="flex:0 0 var(--nav-w)" aria-label="示例左侧导航">
+        <div class="ui-nav-group">概览</div>
+        <button type="button" class="ui-nav-item" data-icon="grid" aria-current="page">总览</button>
+        <button type="button" class="ui-nav-item" data-icon="folder">空间明细</button>
+        <div class="ui-nav-group">记录</div>
+        <button type="button" class="ui-nav-item" data-icon="history">扫描记录</button>
+        <button type="button" class="ui-nav-item" data-icon="report">报告</button>
+      </nav>
+      <div class="ui-grow">
+        <div class="ui-tabs" role="tablist" aria-label="二级导航示例">
+          <button type="button" class="ui-tab" role="tab" id="tab-dir" aria-selected="true" aria-controls="panel-dir" tabindex="0">目录</button>
+          <button type="button" class="ui-tab" role="tab" id="tab-large" aria-selected="false" aria-controls="panel-large" tabindex="-1">大文件</button>
+          <button type="button" class="ui-tab" role="tab" id="tab-loose" aria-selected="false" aria-controls="panel-loose" tabindex="-1">零散文件</button>
+        </div>
+        <div class="sg-panel" role="tabpanel" id="panel-dir" aria-labelledby="tab-dir" tabindex="0">目录视图：显示当前范围的目录结构。</div>
+        <div class="sg-panel" role="tabpanel" id="panel-large" aria-labelledby="tab-large" tabindex="0" hidden>大文件视图：按大小排序，保留名称与路径。</div>
+        <div class="sg-panel" role="tabpanel" id="panel-loose" aria-labelledby="tab-loose" tabindex="0" hidden>零散文件视图：列出不属于任何目录分类的文件。</div>
+
+        <nav class="ui-tabs ui-tabs--nav" aria-label="顶部导航示例" style="margin-top:var(--space-5)">
+          <button type="button" class="ui-tab" aria-current="page">总览</button>
+          <button type="button" class="ui-tab">日历</button>
+          <button type="button" class="ui-tab">纪念日</button>
+        </nav>
+
+        <div class="ui-field-row" style="margin-top:var(--space-5)">
+          <div class="ui-segmented" role="group" aria-label="视图">
+            <button type="button" aria-pressed="true">月</button>
+            <button type="button" aria-pressed="false">周</button>
+            <button type="button" aria-pressed="false">日</button>
+          </div>
+          <button type="button" class="ui-chip" aria-pressed="true">视频</button>
+          <button type="button" class="ui-chip" aria-pressed="false">图片</button>
+          <button type="button" class="ui-chip" aria-pressed="false">文档</button>
+        </div>
+
+        <div class="sg-label">面包屑</div>
+        <nav class="ui-breadcrumb" aria-label="当前位置">
+          <ol>
+            <li><a href="#">工作区</a></li>
+            <li><a href="#">导出记录</a></li>
+            <li><span aria-current="page">2026-12-02 导出</span></li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <section class="sg-section ui-card">
+    <div class="ui-card__head"><h2>卡片 / 徽标 / 表格</h2><span class="sg-note">卡片圆角 8 · 表格舒适行 44 · 紧凑行 36</span></div>
+    <div class="sg-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+      <div class="ui-card">
+        <div class="ui-card__head"><h3>存储空间</h3><span class="ui-badge ui-badge--success">正常</span></div>
+        <p class="sg-note">白色卡片 · 1px 细边框 · 很弱阴影 · 内距 20。</p>
+        <div class="ui-progress" role="progressbar" aria-label="已用空间" aria-valuemin="0" aria-valuemax="100" aria-valuenow="61"><i style="transform:scaleX(.61)"></i></div>
+        <div class="ui-card__foot"><button type="button" class="ui-btn ui-btn--sm">查看详情</button></div>
+      </div>
+      <div class="ui-card">
+        <div class="ui-card__head"><h3>徽标</h3></div>
+        <div class="sg-btns">
+          <span class="ui-badge">默认</span>
+          <span class="ui-badge ui-badge--brand">品牌</span>
+          <span class="ui-badge ui-badge--warn">警告</span>
+          <span class="ui-badge ui-badge--danger">危险</span>
+          <span class="ui-badge ui-badge--success">成功</span>
+        </div>
+      </div>
+    </div>
+    <div class="sg-label">表格（含排序、选中行）</div>
+    <div class="ui-table-wrap">
+      <table class="ui-table">
+        <caption>示例数据 · 1024 进制 · 数据截至 2026-12-02 21:10</caption>
+        <thead><tr>
+          <th scope="col">名称</th>
+          <th scope="col" class="num" aria-sort="descending"><button type="button" class="ui-table__sort">大小</button></th>
+          <th scope="col" class="num">占比</th>
+          <th scope="col">时间</th>
+        </tr></thead>
+        <tbody>
+          <tr aria-selected="true"><td>视频</td><td class="num">250.5 GiB</td><td class="num">31.8%</td><td>2026-12-02</td></tr>
+          <tr><td>图片</td><td class="num">158.3 GiB</td><td class="num">20.1%</td><td>2026-12-02</td></tr>
+          <tr><td>压缩包</td><td class="num">152.7 GiB</td><td class="num">19.4%</td><td>2026-12-02</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="sg-label">紧凑表格</div>
+    <div class="ui-table-wrap">
+      <table class="ui-table ui-table--compact">
+        <thead><tr><th scope="col">项目</th><th scope="col" class="num">文件</th><th scope="col" class="num">大小</th></tr></thead>
+        <tbody><tr><td>本层文件</td><td class="num">1,204</td><td class="num">12.6 GiB</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sg-section ui-card">
+    <div class="ui-card__head"><h2>提示 / 空状态 / 分页 / 骨架</h2></div>
+    <div class="ui-notice" data-icon="info"><p><strong>信息：</strong>正在索引，预计 2 分钟后完成。</p></div>
+    <div class="ui-notice ui-notice--warn" style="margin-top:var(--space-3)" data-icon="warning"><p><strong>警告：</strong>部分目录被跳过，结果可能不完整。</p></div>
+    <div class="ui-notice ui-notice--danger" style="margin-top:var(--space-3)" data-icon="danger"><p><strong>错误：</strong>保存失败，原文件未被修改。请重试或复制诊断信息。</p></div>
+    <div class="ui-notice ui-notice--success" style="margin-top:var(--space-3)" data-icon="success"><p><strong>成功：</strong>扫描完成，结果已保存到本机。</p></div>
+    <div class="ui-empty" style="margin-top:var(--space-4)">
+      <span class="ui-empty__icon" data-icon="folder"></span>
+      <p class="ui-empty__title">还没有扫描记录</p>
+      <p class="ui-empty__hint">选择要分析的文件夹并开始扫描，结果会保存在本机，不会修改原文件。</p>
+      <div class="ui-empty__actions"><button type="button" class="ui-btn ui-btn--primary" data-icon="scan">立即分析</button></div>
+    </div>
+    <div class="ui-pager"><span>第 1 / 12 页</span><button type="button" class="ui-btn ui-btn--sm" disabled>上一页</button><button type="button" class="ui-btn ui-btn--sm">下一页</button></div>
+    <div class="sg-label">骨架屏</div>
+    <div class="ui-stack" aria-hidden="true">
+      <span class="ui-skeleton ui-skeleton--title" style="width:30%"></span>
+      <span class="ui-skeleton ui-skeleton--text" style="width:100%"></span>
+      <span class="ui-skeleton ui-skeleton--text" style="width:72%"></span>
+    </div>
+  </section>
+
+  <section class="sg-section ui-card">
+    <div class="ui-card__head"><h2>弹窗 / 抽屉 / 提示浮层 / Toast</h2><span class="sg-note">弹窗宽度 400–720 · Toast 低于模态 · 默认 4 秒</span></div>
+    <div class="sg-btns">
+      <button type="button" class="ui-btn" onclick="document.getElementById('demoDialog').showModal()">打开弹窗</button>
+      <button type="button" class="ui-btn" onclick="document.getElementById('demoDrawer').showModal()">打开抽屉</button>
+      <button type="button" class="ui-btn" onclick="showToast('已保存', false)">显示 toast</button>
+      <button type="button" class="ui-btn" onclick="showToast('已删除扫描记录', true)">带撤销的 toast</button>
+      <button type="button" class="ui-btn" onclick="showToast('保存失败，原文件未被修改', false, 'danger')">显示错误 toast</button>
+      <span class="ui-tooltip">
+        <button type="button" class="ui-icon-btn" data-icon="info" aria-label="容量口径说明" aria-describedby="tipCapacity"></button>
+        <span class="ui-tooltip__bubble" role="tooltip" id="tipCapacity">容量使用 1024 进制：1 GiB = 1024 MiB。</span>
+      </span>
+    </div>
+    <p class="sg-note" style="margin-top:var(--space-3)">弹窗内的结果用就地提示；全局 toast 不盖住弹窗主操作。带撤销的 toast 悬停或聚焦时暂停计时。</p>
+  </section>
+
+  <section class="sg-section ui-card">
+    <div class="ui-card__head"><h2>数据表达</h2><span class="sg-note">0 是已知零 · — 是缺失 · 容量 1024 进制</span></div>
+    <div class="ui-table-wrap">
+      <table class="ui-table ui-table--compact sg-data sg-wide-table">
+        <thead><tr><th scope="col">场景</th><th scope="col">写法</th><th scope="col">说明</th></tr></thead>
+        <tbody>
+          <tr><td>已知为零</td><td>0 个文件</td><td>不要写成 —</td></tr>
+          <tr><td>缺失 / 不适用</td><td>—</td><td>必要时在旁边说明原因</td></tr>
+          <tr><td>低于精度</td><td>&lt;0.1%</td><td>不要写成 0.0%</td></tr>
+          <tr><td>计数</td><td>1,234,567</td><td>千分位</td></tr>
+          <tr><td>绝对日期</td><td>2026年12月2日</td><td>正文；紧凑列表用 2026-12-02</td></tr>
+          <tr><td>时间区间</td><td>15:00–16:00</td><td>24 小时制；跨日补两端日期</td></tr>
+          <tr><td>跨日</td><td>2026-12-02 23:30 → 2026-12-03 01:00</td><td>时区在表头或记录处说明</td></tr>
+          <tr><td>容量</td><td>250.5 GiB · 1024 MiB · 0 B</td><td>B / KiB / MiB / GiB / TiB / PiB；数字与单位留一空格</td></tr>
+          <tr><td>百分比</td><td>31.8%</td><td>默认一位小数；趋势保留符号与上下文</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sg-note" style="margin-top:var(--space-3)">宿主或数据源给 1000 进制时，先换算为 1024 进制再显示；同一张表、图、报告和导出必须同一口径。需要精确定位时提供原始字节。窄屏优先保证写法与说明可读。</p>
+  </section>
+
+  <section class="sg-section ui-card">
+    <div class="ui-card__head"><h2>更多组件</h2><span class="sg-note">工具栏 · 键值 · 菜单 · 折叠 · 开关行 · 不确定进度</span></div>
+    <div class="ui-toolbar">
+      <input type="search" class="ui-grow" placeholder="搜索文件或目录" aria-label="搜索文件或目录">
+      <button type="button" class="ui-btn ui-btn--sm" data-icon="filter">筛选</button>
+      <button type="button" class="ui-btn ui-btn--sm" data-icon="refresh">刷新</button>
+    </div>
+    <div class="sg-label">键值列表</div>
+    <dl class="ui-kv">
+      <dt>扫描范围</dt><dd>个人文件夹</dd>
+      <dt>数据截至</dt><dd>2026年12月2日 21:10（Asia/Shanghai）</dd>
+      <dt>结果</dt><dd>250.5 GiB · 12,480 个文件</dd>
+    </dl>
+    <div class="sg-label">菜单</div>
+    <div class="ui-menu" role="menu" aria-label="更多操作" style="max-width:280px">
+      <button type="button" class="ui-menu__item" role="menuitem" data-icon="eye">查看详情</button>
+      <button type="button" class="ui-menu__item" role="menuitem" data-icon="download">导出</button>
+      <div class="ui-menu__sep" role="separator"></div>
+      <button type="button" class="ui-menu__item" role="menuitemradio" aria-checked="true" data-icon="check">按大小排序</button>
+      <button type="button" class="ui-menu__item" role="menuitemradio" aria-checked="false" data-icon="clock">按时间排序</button>
+    </div>
+    <div class="sg-label">折叠面板</div>
+    <details class="ui-disclosure ui-card">
+      <summary>诊断信息（排障用）</summary>
+      <div class="ui-disclosure__body"><p class="sg-note">只放辅助信息；必读的错误或权限说明不要藏在这里。</p></div>
+    </details>
+    <div class="sg-label">开关行 / 链接按钮</div>
+    <label class="ui-switch-row">
+      <span class="ui-switch-row__text"><span>自动扫描</span><span class="ui-field__hint">每天首次打开时检查一次。</span></span>
+      <span class="ui-switch"><input type="checkbox" checked></span>
+    </label>
+    <div class="sg-btns" style="margin-top:var(--space-3)">
+      <button type="button" class="ui-link">查看扫描记录</button>
+      <button type="button" class="ui-link ui-link--danger">删除记录</button>
+    </div>
+    <div class="sg-label">不确定进度</div>
+    <div class="ui-progress ui-progress--indeterminate" role="progressbar" aria-label="正在分析" aria-valuetext="正在分析"><i style="animation:none;width:32%;transform:none"></i></div>
+    <p class="sg-note">不确定进度条实际运行时为循环动画，这里为静态示意。宽弹窗（旧 <code>--wide</code> 已等同 lg，最大 720）与 toast 危险态已在上方覆盖；菜单键盘与 Esc 行为见规范 §6.1。</p>
+  </section>
+
+  <section class="sg-section ui-card">
+    <div class="ui-card__head"><h2>图标</h2><span class="sg-note">24×24 网格 · 1.6px 描边 · currentColor · 常用 16/18/20/24</span></div>
+    <div class="sg-icons" id="icongrid"></div>
+  </section>
+
+  <p class="sg-note" style="margin-top:var(--space-10)">规范正文：<code>docs/31-UI设计规范.md</code> · 版本 v1.2.4 · 同步：<code>scripts/sync-ui.ps1</code> · 检查：<code>scripts/ui-check.ps1</code></p>
+</div>
+
+<dialog id="demoDialog" class="ui-dialog" aria-labelledby="demoDialogTitle">
+  <div class="ui-dialog__head">
+    <h3 id="demoDialogTitle">新建日程</h3>
+    <button type="button" class="ui-icon-btn" data-icon="close" aria-label="关闭" onclick="document.getElementById('demoDialog').close()"></button>
+  </div>
+  <div class="ui-dialog__body">
+    <div class="ui-field-row">
+      <label class="ui-field ui-grow"><span>标题</span><input type="text" placeholder="例如：项目周会"></label>
+      <label class="ui-field"><span>开始</span><input type="time" value="15:00"></label>
+    </div>
+    <div class="ui-notice ui-notice--warn" style="margin-top:var(--space-3)" data-icon="warning"><p>弹窗内结果就近反馈；不要在弹窗上再叠全局 toast。</p></div>
+  </div>
+  <div class="ui-dialog__foot">
+    <button type="button" class="ui-btn ui-btn--ghost" onclick="document.getElementById('demoDialog').close()">取消</button>
+    <button type="button" class="ui-btn ui-btn--primary" onclick="document.getElementById('demoDialog').close()">保存</button>
+  </div>
+</dialog>
+
+<dialog id="demoDrawer" class="ui-drawer" aria-labelledby="demoDrawerTitle">
+  <div class="ui-dialog__head">
+    <h3 id="demoDrawerTitle">扫描详情</h3>
+    <button type="button" class="ui-icon-btn" data-icon="close" aria-label="关闭" onclick="document.getElementById('demoDrawer').close()"></button>
+  </div>
+  <div class="ui-dialog__body">
+    <p class="sg-note">抽屉保留列表上下文，适合查看或短编辑；移动端短内容贴底，长编辑改全屏或独立页面。</p>
+  </div>
+  <div class="ui-dialog__foot">
+    <button type="button" class="ui-btn" onclick="document.getElementById('demoDrawer').close()">关闭</button>
+  </div>
+</dialog>
+
+<div id="toast" class="ui-toast" role="status" aria-live="polite" hidden>
+  <span id="toastMsg"></span>
+  <button type="button" class="ui-toast__action" id="toastAction" hidden>撤销</button>
+</div>
+
+<script src="./icons.js"></script>
+<script>
+  (function () {
+    var COLOR_TOKENS = [
+      ['--bg', '页面背景'], ['--surface', '卡片 / 顶栏'], ['--surface-2', '次级填充'],
+      ['--line', '装饰分隔'], ['--line-strong', '控件边界'], ['--text', '主文字'],
+      ['--text-2', '次要文字'], ['--text-3', '提示文字'], ['--text-disabled', '禁用文字'],
+      ['--accent', '品牌色'], ['--accent-fill', '主按钮底'], ['--accent-soft', '选中底'],
+      ['--accent-text', '链接文字'], ['--info', '信息'],
+      ['--danger', '危险（装饰）'], ['--danger-text', '危险文字'], ['--warn', '警告（装饰）'],
+      ['--warn-text', '警告文字'], ['--success', '成功（装饰）'], ['--success-text', '成功文字'],
+      ['--chart-1', '图表 1'], ['--chart-4', '图表 4'], ['--chart-7', '图表 7']
+    ];
+    var swatches = document.getElementById('swatches');
+    swatches.innerHTML = COLOR_TOKENS.map(function (p) {
+      return '<div class="sg-swatch"><i style="background:var(' + p[0] + ')"></i><div><b>' + p[1] + '</b><code>' + p[0] + '</code></div></div>';
+    }).join('');
+
+    var TYPE = [
+      ['--text-display', '32 / ' + '1.25 / 600', '指标大数', '--leading-display'],
+      ['--text-page', '24 / 1.33 / 600', '页面标题', '--leading-page'],
+      ['--text-section', '20 / 1.4 / 600', '区块标题', '--leading-section'],
+      ['--text-card', '16 / 1.5 / 600', '卡片标题', '--leading-body'],
+      ['--text-body', '14 / 1.5 / 400', '正文', '--leading-body'],
+      ['--text-sm', '13 / 1.5 / 400', '紧凑正文', '--leading-body'],
+      ['--text-caption', '12 / 1.5 / 400', '辅助说明', '--leading-body'],
+      ['--text-badge', '11 / 1.33 / 500', '徽标', '--leading-badge']
+    ];
+    document.getElementById('typescale').innerHTML = TYPE.map(function (t) {
+      var weight = t[1].indexOf('600') > -1 ? 600 : t[1].indexOf('500') > -1 ? 500 : 400;
+      return '<div class="sg-type-row"><span class="sg-type-meta">' + t[0] + ' · ' + t[1] + '</span><span style="font-size:var(' + t[0] + ');line-height:var(' + t[3] + ');font-weight:' + weight + '">' + t[2] + '：团队同步 12 月 2 日 15:00</span></div>';
+    }).join('');
+
+    var SPACES = [1, 2, 3, 4, 5, 6, 8, 10, 12, 16];
+    document.getElementById('spaces').innerHTML = SPACES.map(function (n) {
+      return '<div class="sg-space-row"><code>--space-' + n + '</code><i style="width:calc(var(--space-' + n + ') * 2)"></i><span>' + (n === 1 ? 4 : n === 2 ? 8 : n === 3 ? 12 : n === 4 ? 16 : n === 5 ? 20 : n === 6 ? 24 : n === 8 ? 32 : n === 10 ? 40 : n === 12 ? 48 : 64) + 'px</span></div>';
+    }).join('');
+
+    var grid = document.getElementById('icongrid');
+    grid.innerHTML = Object.keys(UI.icons).map(function (k) {
+      return '<div class="sg-icon">' + UI.icon(k, { size: 24 }) + '<span>' + k + '</span></div>';
+    }).join('');
+
+    /* ---- 对比度验收：从当前 token 计算，不手写数值 ---- */
+    var CONTRAST = [
+      ['正文', '--text', '--surface', 4.5],
+      ['正文 / 页面底', '--text', '--bg', 4.5],
+      ['次要文字', '--text-2', '--surface', 4.5],
+      ['提示文字', '--text-3', '--surface', 4.5],
+      ['链接文字', '--accent-text', '--surface', 4.5],
+      ['链接 / 选中底', '--accent-text', '--accent-soft', 4.5],
+      ['主按钮文字', '--on-accent', '--accent-fill', 4.5],
+      ['危险文字', '--danger-text', '--surface', 4.5],
+      ['警告文字', '--warn-text', '--surface', 4.5],
+      ['成功文字', '--success-text', '--surface', 4.5],
+      ['控件边界', '--line-strong', '--surface', 3],
+      ['焦点环', '--focus-ring', '--surface', 3],
+      ['分段选中描边', '--accent', '--surface-2', 3],
+      ['图表 1', '--chart-1', '--surface', 3],
+      ['图表 2', '--chart-2', '--surface', 3],
+      ['图表 3', '--chart-3', '--surface', 3],
+      ['图表 4', '--chart-4', '--surface', 3],
+      ['图表 5', '--chart-5', '--surface', 3],
+      ['图表 6', '--chart-6', '--surface', 3],
+      ['图表 7', '--chart-7', '--surface', 3],
+      ['图表 8', '--chart-8', '--surface', 3]
+    ];
+    function readToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+    function parseColor(value) {
+      var v = String(value || '').trim();
+      if (v.charAt(0) === '#') {
+        var h = v.slice(1);
+        if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+        if (h.length !== 6) return null;
+        return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+      }
+      var m = v.match(/^rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)/);
+      if (m) return [Number(m[1]), Number(m[2]), Number(m[3])];
+      return null;
+    }
+    function luminance(rgb) {
+      var c = rgb.map(function (n) { var s = n / 255; return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4); });
+      return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+    }
+    function ratio(a, b) {
+      var l1 = luminance(a), l2 = luminance(b);
+      var hi = Math.max(l1, l2), lo = Math.min(l1, l2);
+      return (hi + 0.05) / (lo + 0.05);
+    }
+    function renderContrast() {
+      var tbody = document.getElementById('contrastTable');
+      if (!tbody) return;
+      tbody.innerHTML = CONTRAST.map(function (row) {
+        var fg = parseColor(readToken(row[1])), bg = parseColor(readToken(row[2]));
+        if (!fg || !bg) return '<tr><td>' + row[0] + '</td><td>' + row[1] + '</td><td>' + row[2] + '</td><td class="num">—</td><td class="num">' + row[3] + ':1</td></tr>';
+        var r = ratio(fg, bg), ok = r >= row[3];
+        return '<tr><td>' + row[0] + '</td><td><code>' + row[1] + '</code></td><td><code>' + row[2] + '</code></td><td class="num"' + (ok ? '' : ' style="color:var(--danger-text);font-weight:600"') + '>' + r.toFixed(2) + ':1</td><td class="num">' + row[3] + ':1</td></tr>';
+      }).join('');
+    }
+
+    /* ---- Toast：默认 4 秒；悬停或聚焦暂停 ---- */
+    var toastTimer, toastRemaining = 4000, toastStarted = 0;
+    var toastEl = document.getElementById('toast');
+    var toastMsg = document.getElementById('toastMsg');
+    var toastAction = document.getElementById('toastAction');
+    function hideToast() {
+      toastEl.hidden = true;
+      toastAction.hidden = true;
+      toastAction.onclick = null;
+    }
+    function scheduleToast(ms) {
+      toastStarted = Date.now();
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(hideToast, ms);
+    }
+    function pauseToast() {
+      if (toastEl.hidden) return;
+      toastRemaining = Math.max(0, toastRemaining - (Date.now() - toastStarted));
+      clearTimeout(toastTimer);
+    }
+    function resumeToast() {
+      if (toastEl.hidden) return;
+      toastRemaining = toastRemaining || 4000;
+      scheduleToast(toastRemaining);
+    }
+    toastEl.addEventListener('mouseenter', pauseToast);
+    toastEl.addEventListener('mouseleave', resumeToast);
+    toastEl.addEventListener('focusin', pauseToast);
+    toastEl.addEventListener('focusout', resumeToast);
+    window.showToast = function (msg, undo, variant) {
+      toastEl.className = 'ui-toast' + (variant ? ' ui-toast--' + variant : '');
+      toastMsg.textContent = msg;
+      toastAction.hidden = !undo;
+      if (undo) {
+        toastAction.onclick = function () { hideToast(); };
+      }
+      toastEl.hidden = false;
+      toastRemaining = 4000;
+      scheduleToast(toastRemaining);
+    };
+
+    /* ---- Tabs：方向键 / Home / End，roving tabindex ---- */
+    document.querySelectorAll('[role="tablist"]').forEach(function (list) {
+      var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+      function activate(tab, focus) {
+        tabs.forEach(function (t) {
+          var on = t === tab;
+          t.setAttribute('aria-selected', String(on));
+          t.tabIndex = on ? 0 : -1;
+          var panel = t.getAttribute('aria-controls') && document.getElementById(t.getAttribute('aria-controls'));
+          if (panel) panel.hidden = !on;
+        });
+        if (focus) tab.focus();
+      }
+      list.addEventListener('keydown', function (e) {
+        var i = tabs.indexOf(document.activeElement);
+        if (i < 0) return;
+        var next = -1;
+        if (e.key === 'ArrowRight') next = (i + 1) % tabs.length;
+        else if (e.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') next = 0;
+        else if (e.key === 'End') next = tabs.length - 1;
+        if (next >= 0) { e.preventDefault(); activate(tabs[next], true); }
+      });
+      list.addEventListener('click', function (e) {
+        var tab = e.target.closest('[role="tab"]');
+        if (tab) activate(tab, false);
+      });
+    });
+
+    /* ---- 主题 ---- */
+    var stored = (function () {
+      try { var q = new URLSearchParams(location.search).get('theme'); if (q === 'light' || q === 'dark' || q === 'system') return q; } catch (e) {}
+      return localStorage.getItem('ui.styleguide.theme') || 'system';
+    })();
+    function applyTheme(v) {
+      if (v === 'system') document.documentElement.removeAttribute('data-theme');
+      else document.documentElement.setAttribute('data-theme', v);
+      document.querySelectorAll('[data-theme-set]').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-theme-set') === v));
+      });
+      renderContrast();
+    }
+    document.querySelectorAll('[data-theme-set]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var v = b.getAttribute('data-theme-set');
+        localStorage.setItem('ui.styleguide.theme', v);
+        applyTheme(v);
+      });
+    });
+    applyTheme(stored);
+    renderContrast();
+    UI.hydrate();
+  })();
+</script>
+</body>
+</html>
